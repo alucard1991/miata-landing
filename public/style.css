@@ -1,0 +1,589 @@
+/* THEME TOKENS */
+:root {
+  --accent: #e10600;
+  --bg: #0b0b0b;
+  --ink: #eaeaea;
+  --muted: #a3a3a3;
+  --panel: #141414;
+  --line: #2a2a2a;
+  --maxw: 1200px;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.container {
+  width: min(var(--maxw), 100% - 3rem);
+  margin-inline: auto;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.hero video,
+.hero .video-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+.hero .scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.55)
+  );
+}
+
+.hero .content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #ddd;
+  font-size: 0.8rem;
+}
+
+.title {
+  font-size: clamp(2.4rem, 6vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  margin: 0.3rem 0 0.8rem;
+  color: var(--ink);
+}
+
+.title .accent {
+  color: var(--accent);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  color: #e6e6e6;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  translate: -50% 0;
+  color: #fff9;
+  font-size: 0.9rem;
+}
+
+.scroll-cue svg {
+  display: block;
+  margin-inline: auto;
+  animation: bounce 1.6s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Sections */
+section {
+  padding: clamp(3rem, 6vw, 7rem) 0;
+}
+
+.lead {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  color: var(--ink);
+  max-width: 65ch;
+}
+
+.split {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+/* Specs — red band */
+.specs-section {
+  background: var(--accent);
+  color: #fff;
+  margin-bottom: 10rem;
+}
+
+.specs {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.spec-card {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.1rem;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.spec-card .num {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 0.9;
+}
+
+.spec-card .label {
+  color: #f5f5f5;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image sequence */
+.sequence-wrap {
+  position: relative;
+  height: 200vh;
+  background: #0b0b0b;
+  color: #fff;
+}
+
+.sequence-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+canvas.sequence {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.sequence-caption {
+  position: absolute;
+  inset: auto 0 4rem 0;
+  text-align: center;
+  color: #fff;
+  opacity: 0.9;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+/* Footer */
+footer {
+  padding: 3rem 0 4rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  background: var(--accent);
+  color: #fff;
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.9rem 1.2rem;
+  background: #fff;
+  color: var(--accent);
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.cta:hover {
+  filter: brightness(1.05);
+}
+
+/* ——— Legacy Marquee Band ——— */
+.legacy-band {
+  background: var(--accent);
+  color: #fff;
+  overflow: hidden;
+}
+
+.legacy-band .marquee {
+  display: flex;
+  gap: 2rem;
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 1rem 0;
+}
+
+.legacy-band .marquee span {
+  will-change: transform;
+  animation: mar 18s linear infinite;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+}
+
+@keyframes mar {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ——— Parallax Gallery ——— */
+.parallax-gallery {
+  --gap: clamp(1rem, 3vw, 2rem);
+}
+
+.pg-row {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: var(--gap);
+  margin-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+.pg-row.reverse {
+  grid-template-columns: .9fr 1.1fr;
+}
+
+.pg-img img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  display: block;
+}
+
+.pg-title {
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  margin: 0 0 .5rem;
+  color: var(--ink);
+}
+
+/* === Parallax gallery fixes (normalize sizes) === */
+
+/* 1) Same column widths for every row */
+.parallax-gallery .pg-row,
+.parallax-gallery .pg-row.reverse {
+  grid-template-columns: 1.1fr .9fr;
+  /* keep consistent */
+}
+
+/* 2) Swap visual order on the reversed row instead of changing columns */
+.parallax-gallery .pg-row.reverse .pg-img {
+  order: 2;
+}
+
+.parallax-gallery .pg-row.reverse .pg-copy {
+  order: 1;
+}
+
+/* 3) Make all images the same visual size (landscape) */
+.parallax-gallery .pg-img {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.parallax-gallery .pg-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* fills the frame consistently */
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  display: block;
+}
+
+/* 4) Ensure copy block feels equally roomy */
+.parallax-gallery .pg-copy {
+  align-self: center;
+  padding: .25rem 0;
+  /* tiny breathing room */
+  max-width: 42ch;
+  /* consistent text width for balance */
+}
+
+/* === Legacy band: slimmer + faster === */
+.legacy-band .marquee {
+  padding: .5rem 0;
+  /* slimmer bar (was 1rem) */
+  gap: 1.5rem;
+  /* a touch tighter spacing */
+  letter-spacing: .1em;
+}
+
+.legacy-band .marquee span {
+  font-size: clamp(.85rem, 1.6vw, 1.05rem);
+  /* slightly smaller text */
+  animation: mar 12s linear infinite;
+  /* faster (was 18s) */
+}
+
+/* Optional: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .legacy-band .marquee span {
+    animation-duration: 0s;
+  }
+}
+
+/* ——— Essence slide-in with rebound ——— */
+.slide-left,
+.slide-right {
+  opacity: 0;
+}
+
+.slide-left.in {
+  animation: enterLeft 1500ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.slide-right.in {
+  animation: enterRight 1500ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes enterLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translateX(12%);
+  }
+
+  /* overshoot */
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes enterRight {
+  0% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translateX(-12%);
+  }
+
+  /* overshoot */
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .slide-left.in,
+  .slide-right.in {
+    animation-duration: 1ms;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ==== layout ==== */
+.miata-fullscreen {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* background image */
+.miata-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  /* slight dark overlay for text legibility */
+}
+
+.miata-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, .55) 65%, rgba(0, 0, 0, .65) 100%);
+  pointer-events: none;
+}
+
+/* copy block */
+.miata-copy {
+  position: relative;
+  z-index: 1;
+  max-width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 0 4vw;
+  /* place near lower third for drama */
+  top: 58%;
+  transform: translateY(-50%);
+  text-align: left;
+  color: #fff;
+}
+
+/* typography */
+.miata-title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 .6rem 0;
+  letter-spacing: .5px;
+}
+
+.miata-text {
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.6;
+  max-width: 60ch;
+  color: rgba(255, 255, 255, .9);
+}
+
+/* optional: gentle text glow to match neon vibe */
+.miata-title {
+  text-shadow: 0 0 18px rgba(255, 40, 40, .25);
+}
+
+/* next section placeholder so there’s scroll room */
+.next-content {
+  min-height: 120vh;
+  background: #0e0e0e;
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+/* ==== Cinematic Scroll Panels ==== */
+.scene {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #0a0a0a;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  /* overlay for contrast */
+  z-index: 1;
+}
+
+.scene-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 70ch;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.scene-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(255, 42, 42, 0.3);
+}
+
+.scene-text {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: rgba(255, 255, 255, .9);
+  line-height: 1.6;
+}
